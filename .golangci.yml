@@ -1,0 +1,19 @@
+version: "2"
+
+linters:
+  default: standard   # govet, errcheck, staticcheck, unused, ineffassign
+  enable:
+    - gosec           # security issues
+    - bodyclose       # unclosed HTTP bodies
+    - errorlint       # correct error wrapping
+    - revive          # style/naming
+    - misspell
+    - gocritic
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+run:
+  timeout: 5m
