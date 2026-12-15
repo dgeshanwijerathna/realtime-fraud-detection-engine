@@ -1,4 +1,4 @@
-.PHONY: help build run-api run-worker test lint fmt tidy clean
+.PHONY: help build run-api run-worker test lint fmt tidy clean up down reset logs ps topics
 
 help: ## Show available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -27,3 +27,21 @@ tidy: ## Clean up go.mod/go.sum
 
 clean: ## Remove build output
 	rm -rf bin/
+
+up: ## Start local infrastructure and wait until healthy
+	docker compose up -d --wait
+
+down: ## Stop local infrastructure (keeps data)
+	docker compose down
+
+reset: ## Stop local infrastructure and delete its data volumes
+	docker compose down -v
+
+logs: ## Follow logs of all services
+	docker compose logs -f
+
+ps: ## Show status of local services
+	docker compose ps
+
+topics: ## Describe Kafka topics
+	docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe
